@@ -3,6 +3,7 @@ name: Build VYORA
 on:
   push:
     branches:
+      - main
       - development
   workflow_dispatch:
 
