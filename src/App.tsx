@@ -152,6 +152,15 @@ function App() {
               <span>Uma jornada construída no seu ritmo.</span>
             </div>
           </div>
+
+          <div className="hero-mark" aria-label="Símbolo VYORA">
+            <div className="hero-mark-ring hero-mark-ring-outer" />
+            <div className="hero-mark-ring hero-mark-ring-inner" />
+            <div className="hero-mark-core">
+              <img src="/vyora-logo-original-traced.svg" alt="" />
+            </div>
+            <span className="hero-mark-caption">VYORA / EVOLVE WITH INTENTION</span>
+          </div>
         </div>
 
         <div className="container hero-bottom">
