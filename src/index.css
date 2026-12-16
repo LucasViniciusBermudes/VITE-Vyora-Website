@@ -1,0 +1,61 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --font-heading: "Manrope", sans-serif;
+  --font-sans: "Inter", sans-serif;
+
+  --color-mint-light: #A0F3DF;
+  --color-mint: #40E5C2;
+  --color-mint-hover: #2CC6A7;
+  --color-mint-pressed: #20A88E;
+  --color-mint-deep: #167B69;
+
+  --color-charcoal: #202020;
+  --color-charcoal-light: #303030;
+  --color-charcoal-dark: #181818;
+  --color-charcoal-deep: #121212;
+
+  --color-surface: #292929;
+  --color-border: #383838;
+
+  --color-text-primary: #F2F2F2;
+  --color-text-secondary: #A6A6A6;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--color-charcoal);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--color-text-primary);
+  background: var(--color-charcoal);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+::selection {
+  color: var(--color-charcoal);
+  background: var(--color-mint);
+}
