@@ -14,7 +14,7 @@ html { scroll-behavior: smooth; }
 body { background: var(--ink); }
 main { overflow: clip; background: var(--ink); }
 .container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
-.section-space { padding: 112px 0; }
+.section-space { min-height: 100svh; padding: 112px 0; display: flex; flex-direction: column; justify-content: center; }
 
 /* Header */
 .navbar {
@@ -347,7 +347,7 @@ main { overflow: clip; background: var(--ink); }
 .philosophy-content > p { max-width: 650px; margin: 0 auto; font-size: .9rem; }
 
 /* Final CTA */
-.final-cta { position: relative; isolation: isolate; overflow: hidden; padding: 120px 0; background: #101513; text-align: center; }
+.final-cta { position: relative; isolation: isolate; overflow: hidden; min-height: 100svh; padding: 120px 0; display: flex; align-items: center; background: #101513; text-align: center; }
 .cta-background, .cta-shade { position: absolute; z-index: -1; inset: 0; pointer-events: none; }
 .cta-background { background: url('/images/cta-equipment.png') center 55% / cover no-repeat; filter: saturate(.55); opacity: .3; }
 .cta-shade { background: linear-gradient(90deg, rgb(8 13 11 / 94%), rgb(8 13 11 / 78%), rgb(8 13 11 / 94%)); }
