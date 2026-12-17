@@ -1,140 +1,135 @@
-# VYORA — Your Evolution. Your Way.
+<div align="center">
 
-A modern, responsive landing page for **VYORA**, a digital platform focused on physical evolution, wellness, technology, and personalized experiences.
+# VYORA
 
-VYORA aims to bring together students, qualified professionals, and intelligent technology in one connected environment, helping people organize their routines and follow their individual journeys.
+### Your evolution. Your way.
 
-## Overview
+A premium, responsive landing page introducing VYORA — a fitness and wellness platform concept that brings together training, progress, personal guidance, and purposeful technology.
 
-VYORA is designed around a simple idea: evolution is personal.
+[Live Website](https://vite-vyora-website-lucas-vinicius-bermudes-projects.vercel.app) · [Repository](https://github.com/LucasViniciusBermudes/VITE-Vyora-Website)
 
-The platform's visual identity combines a minimalist aesthetic, dark surfaces, and mint accents to create a premium and technology-driven experience.
+</div>
 
-This repository contains the VYORA website, built as the initial public-facing experience for the product.
+---
 
-## Features
+## About
 
-- **Modern Landing Page** — A clean and responsive presentation of the VYORA concept.
-- **Brand Identity** — Custom visual elements, typography, and a consistent color palette.
-- **Platform Overview** — Introduction to the platform's main capabilities.
-- **VYORA AI** — Presentation of the platform's artificial intelligence concept.
-- **Responsive Layout** — Adapted for desktop, tablet, and mobile screens.
-- **Subtle Animations** — Motion effects that complement the visual experience.
-- **Navigation** — Structured sections for exploring the platform.
+VYORA is built around a simple belief: **every evolution is personal**.
 
-## Tech Stack
+The website presents the vision behind a connected fitness experience, designed for both people working toward their goals and personal trainers supporting their journeys. Its visual direction combines editorial fitness imagery, a dark interface, mint accents, and motion details to create a modern, immersive brand experience.
 
-| Technology | Purpose |
-|---|---|
-| React | UI development |
-| TypeScript | Static typing |
-| Vite | Development environment and build tool |
-| Tailwind CSS | Styling infrastructure |
-| CSS | Custom layouts, animations, and responsive design |
-| Lucide React | Interface icons |
+This repository contains the **institutional website / landing page**. It is not the full VYORA application: product capabilities are presented as concepts and illustrative interactions, not as a connected backend or live user platform.
 
-## Visual Identity
+## Website experience
 
-The VYORA visual language is built around:
+The landing page is organized as a guided, full-screen visual journey:
 
-- **Dark Charcoal** — Main background and interface surfaces.
-- **Mint / Turquoise** — Primary accent color.
-- **Soft White** — Main text.
-- **Neutral Gray** — Secondary text and supporting elements.
+- **Hero** — Introduces the VYORA identity and its central message.
+- **About** — Explains the brand's purpose and approach to personal evolution.
+- **Connected experience** — Lets visitors switch between the student and personal trainer perspectives.
+- **Platform** — Presents four areas: training, progress, intelligence, and personal guidance.
+- **VYORA AI** — Introduces the concept of AI-assisted organization and support.
+- **Philosophy** — Communicates the principles behind the brand.
+- **Final call to action** — Closes the experience with a next-step message.
 
-Typography uses **Manrope** for headings and **Inter** for interface elements and body text.
+### Interaction and motion
 
-## Project Structure
+- Responsive navigation with a mobile menu.
+- Section-aware navigation and scroll progress indicator.
+- Interactive student / personal trainer content switch.
+- Selectable platform feature cards with contextual descriptions.
+- Interactive VYORA AI focus topics.
+- Scroll-triggered reveal effects, scene depth, and pointer-responsive details.
+- Respects the user's reduced-motion preference.
+- Refresh behavior starts the page at the top instead of restoring the previous scroll position; URL hash fragments are cleared on reload.
 
-```text
-VITE-Vyora-Website/
-├── public/
-│   ├── images/
-│   └── vyora-logo-original-traced.svg
-├── src/
-│   ├── assets/
-│   ├── App.tsx
-│   ├── App.css
-│   ├── index.css
-│   └── main.tsx
-├── index.html
-├── package.json
-├── tsconfig.json
-└── vite.config.ts
-```
+## Tech stack
 
-## Getting Started
+| Technology | Role |
+| --- | --- |
+| React 19 | Component-based user interface |
+| TypeScript | Typed application code |
+| Vite | Development server and production build |
+| CSS | Layout, responsive styling, visual effects, and animations |
+| Tailwind CSS 4 | Styling toolchain integration |
+| Lucide React | Interface iconography |
 
-### Prerequisites
+## Visual identity
 
-- Node.js
+The visual system uses:
+
+- **Dark charcoal** for backgrounds and surfaces.
+- **Mint / turquoise** for highlights and interactive accents.
+- **Soft white** for primary text.
+- **Neutral gray** for supporting information.
+
+The design prioritizes strong typography, generous spacing, fitness photography, subtle depth, and clear visual hierarchy.
+
+## Getting started
+
+### Requirements
+
+- [Node.js](https://nodejs.org/) (a current LTS version is recommended)
 - npm
 
-### Installation
-
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/LucasViniciusBermudes/VITE-Vyora-Website.git
-```
-
-Navigate to the project directory:
-
-```bash
 cd VITE-Vyora-Website
 ```
 
-Install dependencies:
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-Start the development server:
+### 3. Start the development server
 
 ```bash
 npm run dev
 ```
 
-The application will be available at:
+Vite will print the local development URL in the terminal (by default, `http://localhost:5173`).
 
-```text
-http://localhost:5173
-```
+## Available scripts
 
-### Production Build
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts the local development server |
+| `npm run build` | Runs TypeScript project checks and creates the production build |
+| `npm run preview` | Serves the production build locally |
+| `npm run lint` | Runs ESLint |
 
-To generate the production build:
+## Deployment
 
-```bash
-npm run build
-```
+The website is connected to Vercel:
 
-To preview the production build locally:
+- **Production:** [VYORA Website](https://vite-vyora-website-lucas-vinicius-bermudes-projects.vercel.app)
+- **Production branch:** `main`
+- **Development branch:** `development`
 
-```bash
-npm run preview
-```
+Changes should be developed and reviewed in `development` before being merged into `main` for production.
 
-## Project Status
+## Project status
 
-<kbd>In Development</kbd>
+**Website in active development.**
 
-The current version focuses on the website, brand presentation, and initial product communication.
-
-VYORA is envisioned as a broader platform, with future development planned around student experiences, professional tools, progress tracking, and AI-assisted features.
+The current scope is the institutional website and brand presentation. Features such as account management, real workout data, progress synchronization, trainer-student workflows, and AI services require future application and backend implementation.
 
 ## Author
 
-**Lucas Vinícius Bermudes**
-
+**Lucas Vinícius Bermudes**  
 Front-End Developer
 
-- GitHub: [LucasViniciusBermudes](https://github.com/LucasViniciusBermudes)
+- GitHub: [@LucasViniciusBermudes](https://github.com/LucasViniciusBermudes)
 
 ---
 
-<p align="center">
-  <strong>VYORA</strong><br/>
-  Your evolution. Your way.
-</p>
+<div align="center">
+
+**VYORA**  
+*Your evolution. Your way.*
+
+</div>
