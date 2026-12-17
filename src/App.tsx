@@ -216,33 +216,6 @@ function App() {
             ][activeFeature]}</p></div>
             <span className="feature-detail-status"><i /> RECURSO EM DESTAQUE</span>
           </div>
-          <div className="product-showcase reveal" aria-label="Prévia da plataforma VYORA">
-            <div className="product-window">
-              <aside className="product-sidebar">
-                <div className="product-brand"><img src="/vyora-logo-original-traced.svg" alt="" /><span>VYORA</span></div>
-                <span className="product-side-label">WORKSPACE</span>
-                <div className="product-side-item active"><Activity size={15} /> Visão geral</div>
-                <div className="product-side-item"><Dumbbell size={15} /> Meus treinos</div>
-                <div className="product-side-item"><ChartNoAxesCombined size={15} /> Progresso</div>
-                <div className="product-side-item"><Users size={15} /> Acompanhamento</div>
-                <div className="product-profile"><span className="profile-avatar">L</span><span><strong>Lucas Mendes</strong><small>Plano pessoal</small></span><span className="profile-dots">···</span></div>
-              </aside>
-              <div className="product-main">
-                <div className="product-topbar"><div><span>QUARTA-FEIRA, 17 DE DEZEMBRO</span><strong>Bom dia, Lucas <em>↗</em></strong></div><div className="product-top-actions"><span className="product-status"><i /> Tudo em dia</span><span className="product-notification">⌁</span></div></div>
-                <div className="product-welcome"><div><span>SEU ESPAÇO DE EVOLUÇÃO</span><h3>{["Sua semana em movimento","O progresso ganha forma","Inteligência a seu favor","Evolução compartilhada"][activeFeature]}</h3><p>Pequenos passos, construindo grandes mudanças.</p></div><span className="product-date">SEMANA 24 <b>↗</b></span></div>
-                <div className="product-stats">
-                  <article><span>SESSÕES CONCLUÍDAS</span><strong>04 <small>/ 05</small></strong><div className="product-mini-track"><i style={{width:"80%"}} /></div><small>+1 nesta semana</small></article>
-                  <article><span>CONSISTÊNCIA</span><strong>86<small>%</small></strong><div className="product-stat-trend">↗ 12% <small>vs. semana anterior</small></div></article>
-                  <article><span>TEMPO EM MOVIMENTO</span><strong>3h 40<small>min</small></strong><small>Distribuído em 4 sessões</small></article>
-                </div>
-                <div className="product-lower">
-                  <article className="product-chart"><div className="product-card-heading"><span>SEU RITMO</span><small>ÚLTIMOS 7 DIAS⌄</small></div><div className="chart-area"><div className="chart-guides"><i /><i /><i /></div><div className="chart-bars">{[38,62,46,82,55,94,72].map((height,index)=><div className={index===5?"chart-bar current":"chart-bar"} key={index}><i style={{height:String(height)+"%"}} /><small>{["S","T","Q","Q","S","S","D"][index]}</small></div>)}</div></div></article>
-                  <article className="product-next"><div className="product-card-heading"><span>PRÓXIMA ATIVIDADE</span><small>VER PLANO ↗</small></div><div className="next-workout"><span className="next-workout-icon"><Dumbbell size={18}/></span><div><strong>Treino de membros superiores</strong><small>Hoje · 18:30 · 45 min</small></div></div><div className="next-progress"><span>PREPARAÇÃO</span><b>02 <small>/ 06 etapas</small></b></div></article>
-                </div>
-              </div>
-            </div>
-            <div className="showcase-caption"><span>01 — EXPERIÊNCIA VYORA</span><p>Uma visão clara do que importa. <em>Sem ruído, com intenção.</em></p><span>INTERFACE ILUSTRATIVA</span></div>
-          </div>
           <div className="platform-foot reveal"><span>DESIGNADO PARA SUA ROTINA</span><span>VYORA SYSTEMS <i /> 2026</span></div>
         </div>
         <span className="scene-number">04 <i /> 06</span>
