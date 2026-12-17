@@ -186,13 +186,12 @@ main{overflow:clip;background:var(--ink)} .container{width:min(1200px,calc(100% 
 
 
 /* Cinematic scroll system: each scene gains depth as it crosses the viewport. */
-.scene{--scene-progress:.5;--scene-depth:0;position:relative}
-.scene::after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.38;background:linear-gradient(180deg,rgba(5,10,8,calc((1 - var(--scene-progress))* .22)),transparent 30%,transparent 70%,rgba(5,10,8,calc(var(--scene-progress)* .24))}
-.scene-image{will-change:transform;transform:scale(calc(1.055 - var(--scene-progress)*.025)) translate3d(0,calc(var(--scene-depth)*-30px),0);transition:filter .6s ease}
+.scene{--scene-progress:.5;--scene-scale:1.04;--scene-shift:0px;position:relative}
+.scene-image{will-change:transform;transform:scale(var(--scene-scale)) translate3d(0,var(--scene-shift),0);transition:filter .6s ease}
 .hero-background{animation:none}
 .about-image,.ai-background,.cta-background{background-attachment:scroll}
-.about-photo-wrap img{transform:scale(calc(1.035 - var(--scene-progress)*.025));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.experience-backdrop,.platform-glow{transform:translate3d(0,calc(var(--scene-depth)*-18px),0);transition:transform .15s linear}
+.about-photo-wrap img{transform:scale(var(--scene-scale));transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.experience-backdrop,.platform-glow{transform:translate3d(0,var(--scene-shift),0);transition:transform .15s linear}
 .scene-rail{position:fixed;z-index:25;right:24px;top:50%;display:flex;flex-direction:column;gap:13px;transform:translateY(-50%)}
 .scene-rail a{display:flex;align-items:center;justify-content:flex-end;gap:9px;min-height:18px;color:#829087;text-decoration:none;opacity:.72;transition:opacity .25s,color .25s}
 .scene-rail a span{font-size:.52rem;letter-spacing:.1em;opacity:0;transform:translateX(5px);transition:opacity .25s,transform .25s}
@@ -221,7 +220,7 @@ main{overflow:clip;background:var(--ink)} .container{width:min(1200px,calc(100% 
 @media(max-width:1050px){.scene-rail{right:10px}.scene-rail a span{display:none}}
 @media(max-width:760px){
  .scene-rail{display:none}
- .scene-image{transform:scale(1.025) translate3d(0,calc(var(--scene-depth)*-12px),0)}
+ .scene-image{transform:scale(1.025) translate3d(0,var(--scene-shift),0)}
  .feature-detail{grid-template-columns:1fr;gap:9px;padding:16px}
  .feature-detail-status{margin-top:4px}
  .feature-card{min-width:0}
