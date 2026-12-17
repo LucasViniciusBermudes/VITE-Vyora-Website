@@ -42,9 +42,35 @@ function App() {
       });
     }, { threshold: 0.28 });
     sections.forEach((section) => observer.observe(section));
+
+    // Subtle pointer depth: limited to the hero and AI scene, never the whole page.
+    const pointerScenes = document.querySelectorAll<HTMLElement>(".hero, .ai-section");
+    const handlePointer = (event: PointerEvent) => {
+      const scene = (event.target as HTMLElement).closest<HTMLElement>(".hero, .ai-section");
+      if (!scene || event.pointerType === "touch") return;
+      const bounds = scene.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      scene.style.setProperty("--pointer-x", x.toFixed(3));
+      scene.style.setProperty("--pointer-y", y.toFixed(3));
+    };
+    const resetPointer = (event: PointerEvent) => {
+      const scene = (event.target as HTMLElement).closest<HTMLElement>(".hero, .ai-section");
+      scene?.style.setProperty("--pointer-x", "0");
+      scene?.style.setProperty("--pointer-y", "0");
+    };
+    pointerScenes.forEach((scene) => {
+      scene.addEventListener("pointermove", handlePointer);
+      scene.addEventListener("pointerleave", resetPointer);
+    });
+
     return () => {
       window.removeEventListener("scroll", onScroll);
       observer.disconnect();
+      pointerScenes.forEach((scene) => {
+        scene.removeEventListener("pointermove", handlePointer);
+        scene.removeEventListener("pointerleave", resetPointer);
+      });
     };
   }, []);
 
