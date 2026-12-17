@@ -155,3 +155,31 @@ main{overflow:clip;background:var(--ink)} .container{width:min(1200px,calc(100% 
 }
 @media(max-width:390px){.nav-cta{display:none}.hero h1{font-size:3.45rem}.role-switch button{font-size:.6rem}.feature-grid{grid-template-columns:1fr}.feature-card,.feature-card:nth-child(2),.feature-card:nth-child(n+3){min-height:190px;border-right:0;border-bottom:1px solid var(--line)}.feature-card:last-child{border-bottom:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+
+/* Pointer-reactive atmosphere: restrained depth, not a cursor gimmick. */
+.hero,.ai-section{--pointer-x:0;--pointer-y:0}
+.hero::before,.ai-section::before{
+ content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.72;
+ background:radial-gradient(520px circle at calc(50% + var(--pointer-x)*34%) calc(50% + var(--pointer-y)*34%),rgb(64 229 194 / 8%),transparent 68%);
+ transition:opacity .45s ease;
+}
+.hero-mark{transform:translate3d(calc(var(--pointer-x)*-10px),calc(var(--pointer-y)*-10px),0);transition:transform .35s ease-out}
+.hero-mark-core{transition:box-shadow .35s ease,border-color .35s ease}
+.hero:hover .hero-mark-core{border-color:rgb(64 229 194 / 68%);box-shadow:0 0 110px rgb(64 229 194 / 19%),inset 0 0 42px rgb(64 229 194 / 9%)}
+.ai-visual{transform:translate3d(calc(var(--pointer-x)*-12px),calc(var(--pointer-y)*-12px),0);transition:transform .4s ease-out}
+.ai-visual .ring-one{transform:translate3d(calc(var(--pointer-x)*7px),calc(var(--pointer-y)*7px),0)}
+.ai-visual .ring-three{transform:translate3d(calc(var(--pointer-x)*-5px),calc(var(--pointer-y)*-5px),0)}
+.role-feature{transition:border-color .35s ease,box-shadow .35s ease}
+.role-feature:hover{border-color:rgb(64 229 194 / 42%);box-shadow:0 24px 80px rgb(0 0 0 / 20%)}
+.role-feature-image{transition:transform .8s cubic-bezier(.2,.7,.2,1),filter .5s ease}
+.role-feature:hover .role-feature-image{transform:scale(1.035);filter:saturate(.82)}
+.feature-card{overflow:hidden}
+.feature-card::after{content:"";position:absolute;inset:auto -35% -65% auto;width:180px;height:180px;border-radius:50%;background:rgb(64 229 194 / 10%);filter:blur(42px);opacity:0;transition:opacity .35s}
+.feature-card:hover::after{opacity:1}
+.button-primary{position:relative;overflow:hidden}
+.button-primary::after{content:"";position:absolute;inset:0;transform:translateX(-120%);background:linear-gradient(110deg,transparent 25%,rgb(255 255 255 / 34%) 50%,transparent 75%);transition:transform .65s ease}
+.button-primary:hover::after{transform:translateX(120%)}
+@media(hover:none),(prefers-reduced-motion:reduce){
+ .hero-mark,.ai-visual{transform:none!important}
+ .hero::before,.ai-section::before{display:none}
+}
