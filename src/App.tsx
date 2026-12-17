@@ -39,8 +39,10 @@ function App() {
       sections.forEach((section) => {
         const bounds = section.getBoundingClientRect();
         const progress = Math.min(1, Math.max(0, (viewport - bounds.top) / (viewport + bounds.height)));
+        const depth = (progress - 0.5) * 2;
         section.style.setProperty("--scene-progress", progress.toFixed(3));
-        section.style.setProperty("--scene-depth", ((progress - 0.5) * 2).toFixed(3));
+        section.style.setProperty("--scene-scale", (1.055 - progress * 0.025).toFixed(3));
+        section.style.setProperty("--scene-shift", (depth * -30).toFixed(2) + "px");
       });
       setScrolled(window.scrollY > 32);
     };
