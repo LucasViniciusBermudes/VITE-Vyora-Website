@@ -106,6 +106,7 @@ function App() {
             <a href="#sobre">Sobre</a>
             <a href="#experiencia">Experiência</a>
             <a href="#vyora-ai">VYORA AI</a>
+            <a href="#filosofia">Filosofia</a>
           </nav>
           <a className="nav-cta" href="#comece">
             Conheça a VYORA <ArrowUpRight size={16} />
@@ -326,7 +327,7 @@ function App() {
         </div>
       </section>
 
-      <section className="philosophy-section section-space">
+      <section className="philosophy-section section-space" id="filosofia">
         <div className="container philosophy-content">
           <div className="section-label"><span>05</span> NOSSA FILOSOFIA</div>
           <h2>
