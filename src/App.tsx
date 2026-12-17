@@ -27,12 +27,29 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [role, setRole] = useState<"student" | "coach">("student");
   const [activeScene, setActiveScene] = useState("inicio");
+  const [activeFeature, setActiveFeature] = useState(0);
+  const [aiFocus, setAiFocus] = useState("Treinos");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 32);
-    onScroll();
+    let scrollFrame = 0;
+    const sections = Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
+    const updateScrollScenes = () => {
+      scrollFrame = 0;
+      const viewport = window.innerHeight || 1;
+      sections.forEach((section) => {
+        const bounds = section.getBoundingClientRect();
+        const progress = Math.min(1, Math.max(0, (viewport - bounds.top) / (viewport + bounds.height)));
+        section.style.setProperty("--scene-progress", progress.toFixed(3));
+        section.style.setProperty("--scene-depth", ((progress - 0.5) * 2).toFixed(3));
+      });
+      setScrolled(window.scrollY > 32);
+    };
+    const onScroll = () => {
+      if (!scrollFrame) scrollFrame = window.requestAnimationFrame(updateScrollScenes);
+    };
+    updateScrollScenes();
     window.addEventListener("scroll", onScroll, { passive: true });
-    const sections = document.querySelectorAll<HTMLElement>("[data-scene]");
+    window.addEventListener("resize", onScroll, { passive: true });
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -66,6 +83,8 @@ function App() {
 
     return () => {
       window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (scrollFrame) window.cancelAnimationFrame(scrollFrame);
       observer.disconnect();
       pointerScenes.forEach((scene) => {
         scene.removeEventListener("pointermove", handlePointer);
@@ -83,6 +102,13 @@ function App() {
   return (
     <main>
       <div className="reading-progress" aria-hidden="true" />
+      <nav className="scene-rail" aria-label="Navegação por seções">
+        {navItems.map(([label, id], index) => (
+          <a key={id} href={`#${id}`} className={activeScene === id ? "active" : ""} aria-label={`Ir para ${label}`} aria-current={activeScene === id ? "location" : undefined}>
+            <span>{String(index + 1).padStart(2, "0")}</span><i />
+          </a>
+        ))}
+      </nav>
       <header className={`navbar${scrolled ? " navbar-scrolled" : ""}`}>
         <div className="container navbar-content">
           <Brand />
@@ -169,8 +195,24 @@ function App() {
             <div><div className="section-label"><span>03</span> A PLATAFORMA</div><h2>Tudo conectado.<br /><em>Uma jornada só sua.</em></h2></div>
             <p>Uma experiência integrada para acompanhar diferentes etapas da sua evolução — sem perder de vista o que importa.</p>
           </div>
-          <div className="feature-grid reveal">
-            {features.map(({ icon: Icon, number, title, description }) => <article className="feature-card" key={number}><div className="feature-card-top"><span>{number}</span><Icon size={25} strokeWidth={1.5} /></div><div><h3>{title}</h3><p>{description}</p></div><ArrowUpRight className="feature-arrow" size={19} /></article>)}
+          <div className="feature-grid reveal" role="group" aria-label="Explore os recursos da plataforma">
+            {features.map(({ icon: Icon, number, title, description }, index) => (
+              <button type="button" className={`feature-card${activeFeature === index ? " feature-active" : ""}`} key={number} aria-pressed={activeFeature === index} onClick={() => setActiveFeature(index)}>
+                <div className="feature-card-top"><span>{number}</span><Icon size={25} strokeWidth={1.5} /></div>
+                <div><h3>{title}</h3><p>{description}</p></div>
+                <ArrowUpRight className="feature-arrow" size={19} />
+              </button>
+            ))}
+          </div>
+          <div className="feature-detail reveal" aria-live="polite">
+            <span>VYORA / {features[activeFeature].number}</span>
+            <div><strong>{features[activeFeature].title}</strong><p>{[
+              "Planeje sessões, organize exercícios e tenha clareza sobre o que vem a seguir.",
+              "Acompanhe marcos, perceba padrões e transforme pequenas conquistas em motivação.",
+              "Informações organizadas para apoiar decisões melhores, sem tirar o protagonismo de você.",
+              "Uma conexão mais próxima entre orientação profissional e rotina de cada aluno.",
+            ][activeFeature]}</p></div>
+            <span className="feature-detail-status"><i /> RECURSO EM DESTAQUE</span>
           </div>
           <div className="platform-foot reveal"><span>DESIGNADO PARA SUA ROTINA</span><span>VYORA SYSTEMS <i /> 2026</span></div>
         </div>
@@ -189,6 +231,13 @@ function App() {
             <div className="section-label"><span>04</span> TECNOLOGIA COM PROPÓSITO</div><p className="kicker">INTELLIGENCE THAT MOVES WITH YOU.</p>
             <h2>Conheça a<br /><em>VYORA AI.</em></h2>
             <p>Uma inteligência artificial pensada para apoiar sua experiência, organizar informações e tornar a plataforma ainda mais útil no seu dia a dia — sempre com a evolução humana no centro.</p>
+            <div className="ai-focus-switch" role="group" aria-label="Explore os usos da VYORA AI">
+              {["Treinos", "Evolução", "Organização"].map((item) => <button type="button" key={item} className={aiFocus === item ? "selected" : ""} aria-pressed={aiFocus === item} onClick={() => setAiFocus(item)}>{item}</button>)}
+            </div>
+            <div className="ai-focus-panel" aria-live="polite">
+              <span className="ai-focus-icon"><Sparkles size={17} /></span>
+              <div><strong>{aiFocus}</strong><p>{aiFocus === "Treinos" ? "Apoio para estruturar informações de treino de forma clara e organizada." : aiFocus === "Evolução" ? "Uma leitura mais simples dos registros para acompanhar cada etapa da jornada." : "Menos tempo procurando informações, mais clareza para cuidar da rotina."}</p></div>
+            </div>
             <div className="ai-principle"><BrainCircuit size={20} /><span>Tecnologia como apoio. Pessoas no centro da evolução.</span></div>
           </div>
         </div>
